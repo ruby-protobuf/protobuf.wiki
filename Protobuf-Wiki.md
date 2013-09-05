@@ -9,7 +9,7 @@ _**Note:** Some pages will be coming soon._
 * [API Changelog](https://github.com/localshred/protobuf/releases)
 * [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap)
 * [Installation](https://github.com/localshred/protobuf/wiki/Installation)
-* _Compiling Definitions_
+* [Compiling Definitions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions)
 * _Messages & Enums_
 * _Encode & Decode Messages_
 * _Sending RPC Requests_
