@@ -7,7 +7,7 @@ You can see the [CHANGES](https://github.com/localshred/protobuf/blob/master/CHA
 _**Note:** Some pages will be coming soon._
 
 * [API Changelog](https://github.com/localshred/protobuf/releases)
-* _API Roadmap_
+* [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap)
 * _Compiling Definitions_
 * _Encode & Decode Messages_
 * _Services_
