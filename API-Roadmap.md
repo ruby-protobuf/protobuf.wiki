@@ -11,6 +11,7 @@ This roadmap is not a definitive list of features or fixes I intend to add in th
 * More complete examples, wiki guides, and YARD documentation.
 
 ### Probably gonna happen
+* Support symbols in `Message.define` for the basic types (e.g. `:string` instead of `Protobuf::Field::StringField`). User-defined types would still be the fully qualified constant.
 * Group encode/decode support ([#84](https://github.com/localshred/protobuf/pull/84)).
 * Custom options compiler support, the first option of which is ruby file encoding. If you have any custom options you think would make sense for this gem let me know by creating an issue.
 * YARD plugin (possibly different gem) that understands the message and service API and can produce good documentation on compiled classes.
