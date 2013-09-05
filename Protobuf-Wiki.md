@@ -8,6 +8,7 @@ _**Note:** Some pages will be coming soon._
 
 * [API Changelog](https://github.com/localshred/protobuf/releases)
 * [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap)
+* _Installation_
 * _Compiling Definitions_
 * _Messages & Enums_
 * _Encode & Decode Messages_
