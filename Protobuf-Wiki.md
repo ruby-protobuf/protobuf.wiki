@@ -9,7 +9,9 @@ _**Note:** Some pages will be coming soon._
 * [API Changelog](https://github.com/localshred/protobuf/releases)
 * [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap)
 * _Compiling Definitions_
+* _Messages & Enums_
 * _Encode & Decode Messages_
-* _Services_
-* _Clients_
+* _Services & Service Filters_
+* _Sending RPC Requests_
+* _RPC with ActiveRemote_
 * [Environment Variables](https://github.com/localshred/protobuf/wiki/Environment-Variables)
