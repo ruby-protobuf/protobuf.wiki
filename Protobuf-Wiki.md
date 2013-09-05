@@ -12,7 +12,11 @@ _**Note:** Some pages will be coming soon._
 * _Compiling Definitions_
 * _Messages & Enums_
 * _Encode & Decode Messages_
-* _Services & Service Filters_
 * _Sending RPC Requests_
 * _RPC with ActiveRemote_
+* _Service implementations_
+* _Service Filters_
+* _ServiceDirectory and Dynamic Discovery_
+* _Configuring the Server with Socket_
+* _Configuring the Server with ZMQ_
 * [Environment Variables](https://github.com/localshred/protobuf/wiki/Environment-Variables)
