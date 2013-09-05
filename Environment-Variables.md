@@ -40,7 +40,7 @@ Set the port number we expect the server host to be bound to for client processe
 
 Set the transport type the server should use when handling service requests. Note this value should mirror whatever you have set on the client process with `PB_CLIENT_TYPE`. See `PB_CLIENT_TYPE` for more info.
 
-### `PB_WORKERS_ONLY`
+### `PB_WORKERS_ONLY=(any value)`
 
 _**Note:** This option only applies to servers running the ZMQ server type._
 
