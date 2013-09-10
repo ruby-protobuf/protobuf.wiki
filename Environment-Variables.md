@@ -16,11 +16,11 @@ The following variables affect how the library operates within a running process
 
 _**Note:** This option only applies to clients running the ZMQ client type._
 
-Specify the number of times a client RPC call should attempt to successfully send a request to a service within the allotted timeout. If you specify a timeout of 30 seconds and set a `PB_CLIENT_RETRIES` value of 3 (the default), we would attempt three 10 second requests to try and get a good connection. See the ZMQ Guide on the [Lazy Pirate Pattern](http://zguide.zeromq.org/page:all#Client-Side-Reliability-Lazy-Pirate-Pattern) for more information.
+Specify the number of times a client RPC call should attempt to successfully send a request to a service. Any timeout value specified in the request will wait the entire timeout before beginning a new request. For instance, if your timeout is 5 seconds and your PB_CLIENT_RETRIES=3, it could potentially take 15 seconds to get a response from the server if the server is having issues responding. See the ZMQ Guide on the [Lazy Pirate Pattern](http://zguide.zeromq.org/page:all#Client-Side-Reliability-Lazy-Pirate-Pattern) for more information.
 
 ### `PB_CLIENT_TYPE=(evented | socket | zmq)`
 
-Set the connector transport type to be used for all client requests. Current options are __evented__, __socket__, and __zmq__ (case does not matter). Note that whatever value you set here, you should mirror with `PB_SERVER_TYPE` on the server side, otherwise your requests will not work correctly.
+Set the connector transport type to be used for all client requests. Current options are __evented__, __socket__, and __zmq__ (case does not matter). Whatever value you set here, you should mirror with `PB_SERVER_TYPE` on the server side, otherwise your requests will not work correctly.
 
 ### `PB_IGNORE_DEPRECATIONS=(any value)`
 
@@ -44,4 +44,4 @@ Set the transport type the server should use when handling service requests. Not
 
 _**Note:** This option only applies to servers running the ZMQ server type._
 
-Instructs the server process not to start a broker as one has already been started on the given machine. This allows you to run multiple worker processes independent of the main server process that also runs the broker and binds to the outer interface.
+Instructs the server process not to start a broker as one has already been started for the given server. This allows you to run multiple worker processes independent of the main server process that also runs the broker and binds to the outer interface. The broker process does not have to be running on the workers' machine.
