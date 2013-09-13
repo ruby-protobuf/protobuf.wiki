@@ -17,6 +17,7 @@ module Foo
     optional ::Protobuf::Field::StringField, :first_name, 1
     optional ::Protobuf::Field::StringField, :last_name, 2
     optional ::Foo::Address, :address, 3
+    optional ::Protobuf::Field::BoolField, :is_active, 4
   end
 
   class Address
@@ -27,18 +28,28 @@ module Foo
 end
 ```
 
-We can require the `.pb.rb` file and create user objects in a similar style to working with a `Struct`. New objects can use dot-notation to get/set fields from the proto object. You can also instantiate new protos with a hash where keys are the field names. Any keys not corresponding to defined fields are silently discarded. 
+We can require the `.pb.rb` file and create user objects in a similar style to working with a `Struct`. New objects can use dot-notation or bracket-notation to get/set fields from the proto object. You can also instantiate new protos with a hash where keys are the field names. Any keys not corresponding to defined fields are silently discarded. 
 
-Whether using a the setter method or passing in values via hash, the value is processeed by the same code that will reject bad values. Notice in the example below that we can assign fields of a Message type either with the object of that type or a hash. If a hash is given the type is simply instantiated with that hash and assigned.
+Whether using a the setter method or passing in values via hash, the value is processed by the same code that will reject bad values. Notice in the example below that we can assign fields of a Message type either with the object of that type or a hash. If a hash is given the type is simply instantiated with that hash and assigned.
 
 ```ruby
 require 'lib/foo/user.pb'
 
-# dot notation reading/writing fields
 user = Foo::User.new
+
+# dot notation reading/writing fields
 user.first_name = "Lloyd"
 user.last_name = "Christmas"
-user.first_name     # => "Lloyd"
+user.first_name         # => "Lloyd"
+user.last_name          # => "Christmas"
+
+# bracket notation reading/writing fields
+user[:first_name] = "Harry"
+user[:last_name] = "Dunne"
+user[:first_name]        # => "Harry"
+user[:last_name]         # => "Dunne"
+
+# assign whole message instances
 user.address = Foo::Address.new({ :street => '21 Jump Street',
                                   :city => 'Alphaville',
                                   :state => Foo::States::CALIFORNIA,
@@ -53,6 +64,31 @@ user = Foo::User.new({ :first_name => "Lloyd",
                                      :zip_code => 12345 } })
 user.first_name     # => Lloyd
 user.last_name     # => Christmas
+```
+
+#### Checking value presence
+
+With a message instance you can check for the presence of certain values.
+
+```ruby
+user = Foo::User.new(:first_name => 'Bob', :last_name => nil)
+user.has_field?(:first_name)                   # => true
+user.has_field?(:address)                      # => false
+user.has_field?(:last_name)                    # => true (because we set the field, even if it was nil)
+user.respond_to_has_and_present?(:last_name)  # => false (check if the field has been set and the value is "present?")
+```
+
+#### Predicate Boolean Fields
+
+Any message that defines a boolean field will provide a predicate getter method in addition to the normal getter.
+
+```ruby
+user = Foo::User.new
+user.is_active     # => false
+user.is_active?    # => false
+user.is_active = true
+user.is_active     # => true
+user.is_active?    # => true
 ```
 
 ### Enums
