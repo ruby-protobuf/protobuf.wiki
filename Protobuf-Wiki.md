@@ -26,5 +26,5 @@ _**Note:** I'm still writing some of these guides, be patient young padowan._
 * _ServiceDirectory and Dynamic Discovery_ - Configuring a cluster of servers and clients to talk to each other with next to "zero config".
 
 ### RPC Clients
-* _Sending RPC Requests_ - Calling services from client processes with AJAX-like DSL.
-* _RPC with ActiveRemote_ - Client requests with an ActiveRecord-like DSL.
+* [Sending RPC Requests](https://github.com/localshred/protobuf/wiki/Clients) - Calling services from client processes with AJAX-like DSL.
+* [RPC with ActiveRemote](https://github.com/liveh2o/active_remote) - Client requests with an ActiveRecord-like DSL.
