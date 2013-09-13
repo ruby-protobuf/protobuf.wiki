@@ -1,3 +1,5 @@
+### `.encode`, `#encode`, and `.decode`
+
 Every message class can deserialize bytes into an instance (with `decode`), and serialize an instance into bytes (with `encode`).
 
 ```ruby
@@ -15,7 +17,7 @@ Foo::User.encode(:first_name => 'Bob')
 Foo::User.new(:first_name => 'Bob').encode
 ```
 
-#### `#to_hash`
+### `#to_hash`
 
 Each message instance can also return a hash representation of it's key/value pairs.
 
