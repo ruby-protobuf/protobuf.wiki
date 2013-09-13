@@ -44,7 +44,7 @@ user.address = Foo::Address.new({ :street => '21 Jump Street',
                                   :state => Foo::States::CALIFORNIA,
                                   :zip_code => 12345 })
 
-# or pass in the fields as a hash to the initializer
+# or pass in the fields as a hash to the initializer (nested hashes are perfectly acceptable)
 user = Foo::User.new({ :first_name => "Lloyd",
                        :last_name => "Christmas",
                        :address => { :street => '21 Jump Street',
