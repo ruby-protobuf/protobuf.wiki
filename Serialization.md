@@ -10,11 +10,12 @@ user2 = Foo::User.decode(bytes)
 user2 == user                   #=> true
 ```
 
-Because creating a new message instance and then encoding it immediately is such a common step, you can do that directly from the class method `.encode`. The following two lines of code are equivalent.
+Since it's quite common to create a new message instance and then encoding it immediately, you can do that directly from the class method `.encode`. The following two lines of code are equivalent.
 
 ```ruby
-Foo::User.encode(:first_name => 'Bob')
 Foo::User.new(:first_name => 'Bob').encode
+Foo::User.encode(:first_name => 'Bob')     # The preferred encoding technique when
+                                           # no manipulation of the object is necessary
 ```
 
 ### Other serializations
