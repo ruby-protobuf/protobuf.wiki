@@ -7,23 +7,23 @@ You can see the [CHANGES](https://github.com/localshred/protobuf/blob/master/CHA
 _**Note:** I'm still writing some of these guides, be patient young padowan._
 
 ### Past & Future
-* [API Changelog](https://github.com/localshred/protobuf/releases)
-* [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap)
+* [API Changelog](https://github.com/localshred/protobuf/releases) - What's changed from version to version?
+* [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap) - Future hopes and dreams.
 
 ### General Usage & API
-* [Installation](https://github.com/localshred/protobuf/wiki/Installation)
-* [Compiling Definitions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions)
-* [Messages & Enums](https://github.com/localshred/protobuf/wiki/Messages-&-Enums)
-* [Serialization](https://github.com/localshred/protobuf/wiki/Serialization)
-* [Environment Variables](https://github.com/localshred/protobuf/wiki/Environment-Variables)
+* [Installation](https://github.com/localshred/protobuf/wiki/Installation) - Get up and running.
+* [Compiling Definitions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions) - Compile your `.proto` files to ruby.
+* [Messages & Enums](https://github.com/localshred/protobuf/wiki/Messages-&-Enums) - Working with messages and enums.
+* [Serialization](https://github.com/localshred/protobuf/wiki/Serialization) - Convert your protos to/from bytes.
+* [Environment Variables](https://github.com/localshred/protobuf/wiki/Environment-Variables) - List of env vars and their purposes.
 
 ### RPC Services & Servers
-* [Service implementations](https://github.com/localshred/protobuf/wiki/Service-Implementations)
-* _Service Filters_
-* _Configuring the Server with Socket_
-* _Configuring the Server with ZMQ_
-* _ServiceDirectory and Dynamic Discovery_
+* [Service implementations](https://github.com/localshred/protobuf/wiki/Service-Implementations) - Handling requests from clients.
+* _Service Filters_ - Think Rails controller filters. Neat.
+* _Configuring the Server with Socket_ - Using socket transport in your rpc server.
+* _Configuring the Server with ZMQ_ - Using zmq transport in your rpc server.
+* _ServiceDirectory and Dynamic Discovery_ - Configuring a cluster of servers and clients to talk to each other with next to "zero config".
 
 ### RPC Clients
-* _Sending RPC Requests_
-* _RPC with ActiveRemote_
+* _Sending RPC Requests_ - Calling services from client processes with AJAX-like DSL.
+* _RPC with ActiveRemote_ - Client requests with an ActiveRecord-like DSL.
