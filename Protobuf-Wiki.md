@@ -1,4 +1,4 @@
-This wiki is an attempt to provide a more in-depth guide on the various APIs available in this library.
+This wiki is an attempt to provide a set of in-depth guides on how to use the various components provided by this library.
 
 You can see the [CHANGES](https://github.com/localshred/protobuf/blob/master/CHANGES.md) document or [Releases](https://github.com/localshred/protobuf/releases) page to get info on what is changing between versions.
 
