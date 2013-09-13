@@ -17,10 +17,11 @@ Foo::User.encode(:first_name => 'Bob')
 Foo::User.new(:first_name => 'Bob').encode
 ```
 
-### `#to_hash`
+### Other serializations
 
-Each message instance can also return a hash representation of it's key/value pairs.
+Each message instance can also return a hash or JSON representation of it's key/value pairs.
 
 ```ruby
 Foo::User.new(:first_name => 'Bob').to_hash     # => { :first_name => 'Bob' }
+Foo::User.new(:first_name => 'Bob').to_json     # => "{first_name:'Bob'}"
 ```
