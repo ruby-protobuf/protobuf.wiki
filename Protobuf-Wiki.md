@@ -11,7 +11,7 @@ _**Note:** Some pages will be coming soon._
 * [Installation](https://github.com/localshred/protobuf/wiki/Installation)
 * [Compiling Definitions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions)
 * [Messages & Enums](https://github.com/localshred/protobuf/wiki/Messages-&-Enums)
-* _Encode & Decode Messages_
+* [Serialization](https://github.com/localshred/protobuf/wiki/Serialization)
 * _Sending RPC Requests_
 * _RPC with ActiveRemote_
 * _Service implementations_
