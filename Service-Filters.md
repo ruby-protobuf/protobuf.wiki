@@ -41,3 +41,43 @@ class Foo::UserService
   end
 end
 ```
+
+### Halting execution of rpc request inside a filter
+
+__Around Filters__ – Inside of an around filter, if you wish to halt
+request processing and return, simply do not `yield` the block. Since the
+filter is implemented as an instance method, you can use `rpc_failed`
+or `respond_with` just like you can in the endpoint methods.
+
+__Before Filters__ – Returning `false` from a before filter will cancel
+any other filter calls which would run afterwards, as well as canceling
+invocation of the service method. _Note: You must actually return `false`,
+not just a "falsey" value such as `nil`._
+
+__After Filters__ – No request shortcutting.
+
+#### Filter options
+
+The following options can be applied to any of the filters as the final
+argument in the filter configuration. (See example above).
+
+__:if__ – The object supplied to `:if` can either be a symbol/string
+indicating the instance method to call, or, an object that responds to `call`.
+The method or callable should return true or false indicating if the
+filter should be invoked or not. Akin to the `if` keyword.
+
+__:unless__ – The opposite of the `:if` option is `:unless`. Accepts
+the same object types. The method or callable should return true or
+false indicating if the filter should be invoked or not. Akin to the
+`unless` keyword.
+
+__:only__ – A string/symbol or Array of strings/symbols values that
+reference instance methods. The names of these methods should be the
+rpc method you wish to invoke the filter for. Methods not identified
+in this list would not have the filter applied.
+
+__:except__ – The opposite of the `:only` option. A string/symbol or
+Array of strings/symbols values that reference instance methods. The
+names of these methods should be the rpc method you wish to skip
+invokation of the given filter. Methods not identified in this list
+would have the filter applied.
