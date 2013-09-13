@@ -129,3 +129,8 @@ If you wish to programmatically access all of the defined values in an enum, you
 Foo::States.constants            # => [ :ALABAMA, :ALASKA, :ARKANSAS, ... ]
 Foo::States.values.keys          # => [ :ALABAMA, :ALASKA, :ARKANSAS, ... ]
 ```
+
+* * *
+
+Next: [Serialization](https://github.com/localshred/protobuf/wiki/Serialization)  
+Back: [Compiling Defintions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions)
