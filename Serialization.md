@@ -26,3 +26,8 @@ Each message instance can also return a hash or JSON representation of it's key/
 Foo::User.new(:first_name => 'Bob').to_hash     # => { :first_name => 'Bob' }
 Foo::User.new(:first_name => 'Bob').to_json     # => "{first_name:'Bob'}"
 ```
+
+* * *
+
+Next: _Sending RPC Requests_  
+Back: [Messages & Enums](https://github.com/localshred/protobuf/wiki/Messages-&-Enums)  
