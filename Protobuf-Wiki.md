@@ -14,7 +14,7 @@ _**Note:** Some pages will be coming soon._
 * [Serialization](https://github.com/localshred/protobuf/wiki/Serialization)
 * _Sending RPC Requests_
 * _RPC with ActiveRemote_
-* _Service implementations_
+* [Service implementations](https://github.com/localshred/protobuf/wiki/Service-Implementations)
 * _Service Filters_
 * _ServiceDirectory and Dynamic Discovery_
 * _Configuring the Server with Socket_
