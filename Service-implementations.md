@@ -57,13 +57,12 @@ module Foo
 end
 ```
 
-Simply implement the instance method for the defined rpc. You can provide any other methods in this class as helpers, but only those defined in the proto file will be callable by remote clients. Every request made by a client will provide a non-empty request of the defined type. The server creates a new service instance for every request, so you should not be constrained to just the endpoint method. This is similar to rails controllers where only methods defined by the routes file are hooked up to HTTP requests, but it's very common
-to implement private methods to aid in code quality and simpilicity.
+The server creates a new instance for every request. Every request made by a client must provide a non-empty request of the defined type. This is similar to rails controllers where only methods defined by the routes file are hooked up to HTTP requests, but it's very common to implement private methods to aid in code quality and simplicity.
 
-Every instance has a `request` and `response` object used for fulfilling the call, again, similar to a rails controller action. You should never attempt to modify the `request` object. The `response` object however should be modified or replaced entirely. If you need to create your own response object (a valid case), simply use `respond_with(new_response)`. The returned object should conform to one of three properties:
+Every instance has a `request` and `response` object used for fulfilling the call, again, similar to a rails controller action. You should never attempt to modify the `request` object. The `response` object however should be modified or replaced entirely. If you need to replace the response object (a valid case), simply use `respond_with(new_response)`. The returned object should conform to one of three properties:
 
-1. Response should be of same type as defined by the rpc definition (in this case, `Foo::UserList`), or
-2. Response should be a hash, respond to `to_hash`, or respond to `to_proto_hash`. The hash will be used to construct an instance of the defined type and should therefore conform to the appropriate fields for that type.
+1. Response should be of same type as defined by the rpc definition (in this case, `Foo::UserList`).
+2. Response should be a hash, respond to `to_hash`, or respond to `to_proto_hash`. The hash will be used to construct an instance of the defined response type and should therefore conform to the appropriate fields for that type.
 3. Response should respond to the `to_proto` method. The object returned by `to_proto` should be an instance of the defined response type.
 
 If at any time the implementation encounters an error, the client can be instructed of the error using `rpc_failed`:
@@ -80,4 +79,4 @@ end
 #...
 ```
 
-This means that the client's `on_failure` callback will be invoked instead of the `on_success` callback. Read more below on client callbacks. One drawback to the `rpc_failed` approach is that it does not short-circuit the rest of the method. This means that you must explicitly return from the method if you do not wish the remainder to be executed.
+This means that the client's `on_failure` callback will be invoked instead of the `on_success` callback (see the [Clients guide](#) for more on client callbacks). One drawback to the `rpc_failed` approach is that it does not short-circuit the rest of the method. This means that you must explicitly return from the method if you do not wish the remainder to be executed.
