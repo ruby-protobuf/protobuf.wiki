@@ -1,6 +1,6 @@
 Services need to be hooked up to a socket to be called by clients. Use the provided program `rpc_server`:
 
-```
+```shell
 $ rpc_server -o myserver.com -p 9399 -l ./log/protobuf.log ./config/environment.rb
 ```
 
@@ -10,7 +10,7 @@ Protobuf messages are non-self-describing, that is, they don't know their own ty
 
 Once the server starts, you should see it as a running process with `ps`. Sending a KILL, QUIT, or TERM signal to the pid will result in shutting the server down gracefully.
 
-```
+```shell
 $ ps aux | grep rpc_server
 1234 ... rpc_server myserver.com:9399
 
