@@ -20,3 +20,8 @@ Once the protobuf package is installed, install this gem with RubyGems or Bundle
 ```shell
 $ gem install protobuf
 ```
+
+* * *
+
+Next: [Compiling Definitions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions)  
+Back: [Wiki Home](https://github.com/localshred/protobuf/wiki/Protobuf-Wiki)
