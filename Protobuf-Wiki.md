@@ -18,7 +18,7 @@ _**Note:** I'm still writing some of these guides, be patient young padowan._
 * [Environment Variables](https://github.com/localshred/protobuf/wiki/Environment-Variables) - List of env vars and their purposes.
 
 ### RPC Services & Servers
-* [Service implementations](https://github.com/localshred/protobuf/wiki/Service-Implementations) - Handling requests from clients.
+* [Service implementations](https://github.com/localshred/protobuf/wiki/Services) - Handling requests from clients.
 * [Service Filters](https://github.com/localshred/protobuf/wiki/Service-Filters) - Think Rails controller filters. Neat.
 * _Configuring the Server with Socket_ - Using socket transport in your rpc server.
 * _Configuring the Server with ZMQ_ - Using zmq transport in your rpc server.
