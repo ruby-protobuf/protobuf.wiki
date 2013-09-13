@@ -23,7 +23,7 @@ _**Note:** I'm still writing some of these guides, be patient young padowan._
 * [Servers](https://github.com/localshred/protobuf/wiki/Servers) - Servers route requests to services from clients.
 * _Configuring the Server with Socket_ - Using socket transport in your rpc server.
 * _Configuring the Server with ZMQ_ - Using zmq transport in your rpc server.
-* _ServiceDirectory and Dynamic Discovery_ - Configuring a cluster of servers and clients to talk to each other with next to "zero config".
+* [ServiceDirectory & Dynamic Discovery](https://github.com/localshred/protobuf/wiki/Dynamic-Discovery) - Configuring a cluster of servers and clients to talk to each other with next to "zero config".
 
 ### RPC Clients
 * [Sending RPC Requests](https://github.com/localshred/protobuf/wiki/Clients) - Calling services from client processes with AJAX-like DSL.
