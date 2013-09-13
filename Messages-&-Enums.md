@@ -25,6 +25,7 @@ module Foo
     optional ::Protobuf::Field::StringField, :city, 2
     optional ::Foo::States, :state, 3
     optional ::Protobuf::Field::Int32, :zip_code, 4
+  end
 end
 ```
 
