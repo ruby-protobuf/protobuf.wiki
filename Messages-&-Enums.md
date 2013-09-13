@@ -6,7 +6,7 @@ Given the following compiled definition of a `Foo::User`:
 # lib/foo/user.pb.rb
 module Foo
   class States < ::Protobuf::Enum
-    define :AlABAMA, 1
+    define :ALABAMA, 1
     #...
   end
 
@@ -57,4 +57,31 @@ user.last_name     # => Christmas
 
 ## Enums
 
-__TBD__
+```ruby
+# lib/foo/user.pb.rb
+module Foo
+  class States < ::Protobuf::Enum
+    define :ALABAMA, 1
+    define :ALASKA, 2
+    define :ARIZONA, 3
+    #...
+  end
+end
+```
+
+A class that inherits from `Protobuf::Enum` has a very simple interface. Any `define`d value becomes a constant in the class' namespace. Each `EnumValue` object has a `name` and a `value` (alternately accessed via `to_i`).
+
+```ruby
+# Access an EnumValue directly by the named constant
+Foo::States::ALABAMA               # => 1
+Foo::States::ALABAMA.to_i          # => 1 (preferred method)
+Foo::States::ALABAMA.value         # => 1 (remains for backwards compatability)
+Foo::States::ALABAMA.name          # => :ALABAMA
+```
+
+Constant access is nice if you know the name, but if you only have the value or name in a variable, use `Enum.fetch` to get the corresponding `EnumValue`. There are other access methods if you have an integer value or a string/symbol name, but fetch handles all those cases (and more), so use it.
+
+```ruby
+user.address.state                                   # => 1
+enum_state = Foo::State.fetch(user.address.state)    # => Foo::State::ALABAMA
+```
