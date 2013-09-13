@@ -85,3 +85,10 @@ Constant access is nice if you know the name, but if you only have the value or 
 user.address.state                                   # => 1
 enum_state = Foo::States.fetch(user.address.state)    # => Foo::State::ALABAMA
 ```
+
+If you wish to programmatically access all of the defined values in an enum, you can either use `.constants` or `.values`. The `.values` class method returns a hash of all of the defined `EnumValue` values, keyed by symbol name.
+
+```ruby
+Foo::States.constants            # => [ :ALABAMA, :ALASKA, :ARKANSAS, ... ]
+Foo::States.values.keys          # => [ :ALABAMA, :ALASKA, :ARKANSAS, ... ]
+```
