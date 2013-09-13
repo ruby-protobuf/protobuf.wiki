@@ -36,7 +36,7 @@ class Foo::UserService
 
   def benchmark_request
     Benchmark.benchmark do
-      yield
+      yield # yield here to continue processing filters and the request
     end
   end
 end
