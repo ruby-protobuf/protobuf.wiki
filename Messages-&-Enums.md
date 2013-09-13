@@ -1,4 +1,4 @@
-## Messages
+### Messages
 
 Given the following compiled definition of a `Foo::User`:
 
@@ -55,7 +55,7 @@ user.first_name     # => Lloyd
 user.last_name     # => Christmas
 ```
 
-## Enums
+### Enums
 
 ```ruby
 # lib/foo/user.pb.rb
