@@ -19,5 +19,7 @@ This roadmap is not a definitive list of features or fixes I intend to add in th
 ### Maybe gonna happen
 * Extend generator interface so you can support your own file generation format, probably template based.
 
+* * *
+
 Next: [Installation](https://github.com/localshred/protobuf/wiki/Installation)  
 Back: [Wiki Home](https://github.com/localshred/protobuf/wiki/Protobuf-Wiki)
