@@ -59,3 +59,8 @@ syntax.
 ```shell
 $ protoc -I ./definitions --ruby_out ./lib definitions/**/*.proto
 ```
+
+* * *
+
+Next: [Messages & Enums](https://github.com/localshred/protobuf/wiki/Messages-&-Enums)  
+Back: [Installation](https://github.com/localshred/protobuf/wiki/Installation)
