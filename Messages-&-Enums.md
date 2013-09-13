@@ -83,5 +83,5 @@ Constant access is nice if you know the name, but if you only have the value or 
 
 ```ruby
 user.address.state                                   # => 1
-enum_state = Foo::State.fetch(user.address.state)    # => Foo::State::ALABAMA
+enum_state = Foo::States.fetch(user.address.state)    # => Foo::State::ALABAMA
 ```
