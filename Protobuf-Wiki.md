@@ -4,7 +4,7 @@ You can see the [CHANGES](https://github.com/localshred/protobuf/blob/master/CHA
 
 -----
 
-_**Note:** Some pages will be coming soon._
+_**Note:** I'm still writing some of these guides, be patient young padowan._
 
 * [API Changelog](https://github.com/localshred/protobuf/releases)
 * [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap)
