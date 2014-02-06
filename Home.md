@@ -1,10 +1,8 @@
 This wiki is an attempt to provide a set of in-depth guides on how to use the various components provided by this library.
 
-You can see the [CHANGES](https://github.com/localshred/protobuf/blob/master/CHANGES.md) document or [Releases](https://github.com/localshred/protobuf/releases) page to get info on what is changing between versions.
+View the [Changelog](https://github.com/localshred/protobuf/blob/master/CHANGES.md) or [Release Notes](https://github.com/localshred/protobuf/releases) to get info on what is changing between versions.
 
 -----
-
-_**Note:** I'm still writing some of these guides, be patient young padowan._
 
 ### Past & Future
 * [API Changelog](https://github.com/localshred/protobuf/releases) - What's changed from version to version?
