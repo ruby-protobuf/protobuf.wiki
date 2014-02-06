@@ -9,6 +9,7 @@ _**Note:** I'm still writing some of these guides, be patient young padowan._
 ### Past & Future
 * [API Changelog](https://github.com/localshred/protobuf/releases) - What's changed from version to version?
 * [API Roadmap](https://github.com/localshred/protobuf/wiki/API-Roadmap) - Future hopes and dreams.
+* [Contributing Guide](https://github.com/localshred/protobuf/blob/master/CONTRIBUTING.md) - For tips on how to get your issue/code resolved more quickly (hint: use the correct base branch).
 
 ### General Usage & API
 * [Installation](https://github.com/localshred/protobuf/wiki/Installation) - Get up and running.
