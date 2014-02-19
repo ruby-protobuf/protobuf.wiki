@@ -14,22 +14,22 @@ module Foo
   class Address < ::Protobuf::Message; end
 
   class User
-    optional ::Protobuf::Field::StringField, :first_name, 1
-    optional ::Protobuf::Field::StringField, :last_name, 2
+    optional :string, :first_name, 1
+    optional :string, :last_name, 2
     optional ::Foo::Address, :address, 3
-    optional ::Protobuf::Field::BoolField, :is_active, 4
+    optional :bool, :is_active, 4
   end
 
   class Address
-    optional ::Protobuf::Field::StringField, :street, 1
-    optional ::Protobuf::Field::StringField, :city, 2
+    optional :string, :street, 1
+    optional :string, :city, 2
     optional ::Foo::States, :state, 3
-    optional ::Protobuf::Field::Int32, :zip_code, 4
+    optional :int32, :zip_code, 4
   end
 end
 ```
 
-We can require the `.pb.rb` file and create user objects in a similar style to working with a `Struct`. New objects can use dot-notation or bracket-notation to get/set fields from the proto object. You can also instantiate new protos with a hash where keys are the field names. Any keys not corresponding to defined fields are silently discarded. 
+We can require the `.pb.rb` file and create user objects in a similar style to working with a `Struct`. New objects can use dot-notation or bracket-notation to get/set fields from the proto object. You can also instantiate new protos with a hash where keys are the field names. Any keys not corresponding to defined fields are silently ignored.
 
 Whether using a the setter method or passing in values via hash, the value is processed by the same code that will reject bad values. Notice in the example below that we can assign fields of a Message type either with the object of that type or a hash. If a hash is given the type is simply instantiated with that hash and assigned.
 
@@ -41,14 +41,14 @@ user = Foo::User.new
 # dot notation reading/writing fields
 user.first_name = "Lloyd"
 user.last_name = "Christmas"
-user.first_name         # => "Lloyd"
-user.last_name          # => "Christmas"
+user.first_name # => "Lloyd"
+user.last_name # => "Christmas"
 
 # bracket notation reading/writing fields
 user[:first_name] = "Harry"
 user[:last_name] = "Dunne"
-user[:first_name]        # => "Harry"
-user[:last_name]         # => "Dunne"
+user[:first_name] # => "Harry"
+user[:last_name] # => "Dunne"
 
 # assign whole message instances
 user.address = Foo::Address.new({ :street => '21 Jump Street',
@@ -63,8 +63,8 @@ user = Foo::User.new({ :first_name => "Lloyd",
                                      :city => 'Alphaville',
                                      :state => Foo::States::CALIFORNIA,
                                      :zip_code => 12345 } })
-user.first_name     # => Lloyd
-user.last_name     # => Christmas
+user.first_name # => Lloyd
+user.last_name # => Christmas
 ```
 
 #### Checking value presence
@@ -106,28 +106,43 @@ module Foo
 end
 ```
 
-A class that inherits from `Protobuf::Enum` has a very simple interface. Any `define`d value becomes a constant in the class' namespace. Each `EnumValue` object has a `name` and a `value` (alternately accessed via `to_i`).
+A class that inherits from `Protobuf::Enum` has a very simple interface. Any defined enum is instantiated and assigned as a class constant. Each `Enum` instance has a `name` and a `tag` (alternately accessed via `to_i`).
 
 ```ruby
 # Access an EnumValue directly by the named constant
 Foo::States::ALABAMA               # => 1
 Foo::States::ALABAMA.to_i          # => 1 (preferred method)
-Foo::States::ALABAMA.value         # => 1 (remains for backwards compatability)
+Foo::States::ALABAMA.tag           # => 1 
 Foo::States::ALABAMA.name          # => :ALABAMA
 ```
 
-Constant access is nice if you know the name, but if you only have the value or name in a variable, use `Enum.fetch` to get the corresponding `EnumValue`. There are other access methods if you have an integer value or a string/symbol name, but fetch handles all those cases (and more), so use it.
+Constant access is nice if you know the name, but if you only have the tag or name in a variable, use `Enum.fetch` to get the corresponding `Enum` instance. There are other access methods if you have an integer or a string/symbol name, but fetch handles all those cases (and more), so use it.
 
 ```ruby
 user.address.state                                   # => 1
 enum_state = Foo::States.fetch(user.address.state)    # => Foo::State::ALABAMA
 ```
 
-If you wish to programmatically access all of the defined values in an enum, you can either use `.constants` or `.values`. The `.values` class method returns a hash of all of the defined `EnumValue` values, keyed by symbol name.
+If you wish to programmatically access all of the defined values in an enum, you should use the `.enums` class method to get an array of all defined instances, or the `.all_tags` class method to get each unique defined tag. The class method `.values` has been deprecated and should be upgraded to access `.enums` or `.all_tags` depending on your use case.
 
 ```ruby
-Foo::States.constants            # => [ :ALABAMA, :ALASKA, :ARKANSAS, ... ]
-Foo::States.values.keys          # => [ :ALABAMA, :ALASKA, :ARKANSAS, ... ]
+Foo::States.enums            # => ["#<Protobuf::Enum(Foo::States)::ALABAMA=1>", "#<Protobuf::Enum(Foo::States)::ALASKA=2>", "#<Protobuf::Enum(Foo::States)::ARIZONA=3>"]
+Foo::States.all_tags          # => [ 1, 2, 3 ]
+```
+
+#### Enum Aliases
+
+Protocol Buffers provides the ability to enable aliases in an enum definition. As of v3.0.0.rc1, we can support this capability.
+
+```ruby
+class StateMachine < ::Protobuf::Enum
+  set_option :allow_alias
+  define :ON, 1
+  define :STARTED, 1
+  define :OFF, 2
+end
+StateMachine.enums    # => ["#<Protobuf::Enum(StateMachine)::ON=1>","#<Protobuf::Enum(StateMachine)::STARTED=1>,"#<Protobuf::Enum(StateMachine)::OFF=2>""]
+StateMachine.all_tags # => [ 1, 2 ]
 ```
 
 * * *
