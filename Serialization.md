@@ -1,4 +1,4 @@
-### `.encode`, `#encode`, and `.decode`
+### Bytes and Streams
 
 Every message class can deserialize bytes into an instance (with `decode`), and serialize an instance into bytes (with `encode`). Alternate `decode_from` and `encode_to` methods exist for working directly with streams.
 
