@@ -1,16 +1,20 @@
 ### `.encode`, `#encode`, and `.decode`
 
-Every message class can deserialize bytes into an instance (with `decode`), and serialize an instance into bytes (with `encode`).
+Every message class can deserialize bytes into an instance (with `decode`), and serialize an instance into bytes (with `encode`). Alternate `decode_from` and `encode_to` methods exist for working directly with streams.
 
 ```ruby
 user = Foo::User.new(:first_name => 'Bob')
-bytes = user.encode             #=> binary representation of this message object
+bytes = user.encode # => binary representation of this message object
+stream = user.encode_to(stream) # => serialize bytes to the given stream object (StringIO, pipe, etc).
 
 user2 = Foo::User.decode(bytes)
-user2 == user                   #=> true
+user3 = Foo::User.decode_from(stream) # => read from the stream object (StringIO, pipe, etc).
+
+user2 == user #=> true
+user3 == user #=> true
 ```
 
-Since it's quite common to create a new message instance and then encoding it immediately, you can do that directly from the class method `.encode`. The following two lines of code are equivalent.
+Since it's quite common to create a new message instance and then encode it immediately, you can do that directly from the class method `.encode`. The following two lines of code are equivalent.
 
 ```ruby
 Foo::User.new(:first_name => 'Bob').encode
