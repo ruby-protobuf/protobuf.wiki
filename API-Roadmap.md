@@ -4,20 +4,22 @@ This roadmap is not a definitive list of features or fixes I intend to add in th
 
 ### Version 3.x
 
-* Remove all evented (eventmachine-related) code from the gem. You should be using socket or zmq transport ([#116](https://github.com/localshred/protobuf/pull/116)).
+__NOTE: As of 2014-02-19 v3.0.0.rc1 has been released. Go see the [release notes](https://github.com/localshred/protobuf/releases/tag/v3.0.0.rc1).__
+
 * Introduce plugin-style Server and Client interfaces.
-* Extract ZMQ server/client transport into a gem that can be included and would conform to said plugin interface.
-* Add config module and railtie for less janky integration for both client and server modes.
-* More complete examples, wiki guides, and YARD documentation.
+* Rework message <-> field interface.
+
+### Version 4.x
+
+* Extract ZMQ server/client to its own gem.
+* Extract Socket server/client to its own gem.
 
 ### Probably gonna happen
-* Support symbols in `Message.define` for the basic types (e.g. `:string` instead of `Protobuf::Field::StringField`). User-defined types would still be the fully qualified constant.
+* Add config module and railtie for less janky integration for both client and server modes.
+* More complete examples and wiki guides.
 * Group encode/decode support ([#84](https://github.com/localshred/protobuf/pull/84)).
 * Custom options compiler support, the first option of which is ruby file encoding. If you have any custom options you think would make sense for this gem let me know by creating an issue.
 * YARD plugin (possibly different gem) that understands the message and service API and can produce good documentation on compiled classes.
-
-### Maybe gonna happen
-* Extend generator interface so you can support your own file generation format, probably template based.
 
 * * *
 
