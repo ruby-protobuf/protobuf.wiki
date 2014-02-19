@@ -20,8 +20,8 @@ View the [Changelog](https://github.com/localshred/protobuf/blob/master/CHANGES.
 * [Services](https://github.com/localshred/protobuf/wiki/Services) - Handling requests from clients.
 * [Service Filters](https://github.com/localshred/protobuf/wiki/Service-Filters) - Think Rails controller filters. Neat.
 * [Servers](https://github.com/localshred/protobuf/wiki/Servers) - Servers route requests to services from clients.
-* _Configuring the Server with Socket_ - Using socket transport in your rpc server.
-* _Configuring the Server with ZMQ_ - Using zmq transport in your rpc server.
+* _Configuring a Socket Server_ - Using socket transport in your rpc server.
+* _Configuring a ZMQ Server_ - Using zmq transport in your rpc server.
 * [ServiceDirectory & Dynamic Discovery](https://github.com/localshred/protobuf/wiki/Dynamic-Discovery) - Configuring a cluster of servers and clients to talk to each other with next to "zero config".
 
 ### RPC Clients
