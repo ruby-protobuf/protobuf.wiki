@@ -11,8 +11,8 @@ View the [Changelog](https://github.com/localshred/protobuf/blob/master/CHANGES.
 
 ### General Usage & API
 * [Installation](https://github.com/localshred/protobuf/wiki/Installation) - Get up and running.
-* [Compiling Definitions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions) - Compile your `.proto` files to ruby.
-* [Compiling with rake](https://github.com/localshred/protobuf/wiki/Compiling-Definitions#wiki-compiling-with-rake) - Subsection describing how to compile with our built-in rake tasks.
+* [Compiling with `protoc`](https://github.com/localshred/protobuf/wiki/Compiling-Definitions) - Compile your `.proto` files to ruby.
+* [Compiling with `rake`](https://github.com/localshred/protobuf/wiki/Compiling-Definitions#wiki-compiling-with-rake) - Subsection describing how to compile with our built-in rake tasks.
 * [Messages & Enums](https://github.com/localshred/protobuf/wiki/Messages-&-Enums) - Working with messages and enums.
 * [Serialization](https://github.com/localshred/protobuf/wiki/Serialization) - Convert your protos to/from bytes.
 * [Environment Variables](https://github.com/localshred/protobuf/wiki/Environment-Variables) - List of env vars and their purposes.
