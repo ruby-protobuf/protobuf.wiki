@@ -132,7 +132,7 @@ Foo::States.all_tags          # => [ 1, 2, 3 ]
 
 #### Enum Aliases
 
-Protocol Buffers provides the ability to enable aliases in an enum definition. As of v3.0.0.rc1, we can support this capability.
+Protocol Buffers provides the ability to [enable aliases](https://developers.google.com/protocol-buffers/docs/proto#enum) in an enum definition. As of v3.0.0.rc1, we can support this capability.
 
 ```ruby
 class StateMachine < ::Protobuf::Enum
