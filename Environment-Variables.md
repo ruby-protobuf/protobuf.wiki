@@ -26,9 +26,9 @@ _**Note:** This option only applies to clients running the ZMQ client type._
 
 Specify the number of times a client RPC call should attempt to successfully send a request to a service. Any timeout value specified in the request will wait the entire timeout before beginning a new request. For instance, if your timeout is 5 seconds and your PB_CLIENT_RETRIES=3, it could potentially take 15 seconds to get a response from the server if the server is having issues responding. See the ZMQ Guide on the [Lazy Pirate Pattern](http://zguide.zeromq.org/page:all#Client-Side-Reliability-Lazy-Pirate-Pattern) for more information.
 
-#### `PB_CLIENT_TYPE=(evented | socket | zmq)`
+#### `PB_CLIENT_TYPE=( socket | zmq)`
 
-Set the connector transport type to be used for all client requests. Current options are __evented__, __socket__, and __zmq__ (case does not matter). Whatever value you set here, you should mirror with `PB_SERVER_TYPE` on the server side, otherwise your requests will not work correctly.
+Set the connector transport type to be used for all client requests. Current options __socket__ (default) and __zmq__ (case does not matter). Whatever value you set here, you should mirror with `PB_SERVER_TYPE` on the server side, otherwise your requests will not work correctly.
 
 #### `PB_IGNORE_DEPRECATIONS=(any value)`
 
@@ -44,9 +44,9 @@ _**Note:** This option only applies to clients running the ZMQ client type._
 
 Set the port number we expect the server host to be bound to for client processes. When set it enables the client process to check for a host's "aliveness" before attempting to make the request. This is useful in an environment where you have redundant service machines and expect any service to go offline at any time. If not given, this behavior is not enabled and services are assumed to be running.
 
-#### `PB_SERVER_TYPE=(evented | socket | zmq)`
+#### `PB_SERVER_TYPE=(socket | zmq)`
 
-Set the transport type the server should use when handling service requests. Note this value should mirror whatever you have set on the client process with `PB_CLIENT_TYPE`. See `PB_CLIENT_TYPE` for more info.
+Set the transport type the server should use when handling service requests. Note this value should mirror whatever you have set on the client process with `PB_CLIENT_TYPE`. See `PB_CLIENT_TYPE` for more info. `socket` is the default.
 
 #### `PB_WORKERS_ONLY=(any value)`
 
