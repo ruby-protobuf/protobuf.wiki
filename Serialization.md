@@ -22,7 +22,7 @@ Foo::User.encode(:first_name => 'Bob')     # The preferred encoding technique wh
                                            # no manipulation of the object is necessary
 ```
 
-### Other serializations
+### Hash and JSON
 
 Each message instance can also return a hash or JSON representation of it's key/value pairs.
 
