@@ -33,5 +33,5 @@ Foo::User.new(:first_name => 'Bob').to_json     # => "{first_name:'Bob'}"
 
 * * *
 
-Next: _Sending RPC Requests_  
+Next: [Environment Variables](https://github.com/localshred/protobuf/wiki/Environment-Variables)  
 Back: [Messages & Enums](https://github.com/localshred/protobuf/wiki/Messages-&-Enums)  
