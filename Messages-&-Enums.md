@@ -4,6 +4,8 @@ Given the following compiled definition of a `Foo::User`:
 
 ```ruby
 # lib/foo/user.pb.rb
+require 'protobuf/message'
+
 module Foo
   class States < ::Protobuf::Enum
     define :ALABAMA, 1
@@ -34,6 +36,7 @@ We can require the `.pb.rb` file and create user objects in a similar style to w
 Whether using a the setter method or passing in values via hash, the value is processed by the same code that will reject bad values. Notice in the example below that we can assign fields of a Message type either with the object of that type or a hash. If a hash is given the type is simply instantiated with that hash and assigned.
 
 ```ruby
+require 'protobuf'
 require 'lib/foo/user.pb'
 
 user = Foo::User.new
@@ -96,6 +99,8 @@ user.is_active?    # => true
 
 ```ruby
 # lib/foo/user.pb.rb
+require 'protobuf/message'
+
 module Foo
   class States < ::Protobuf::Enum
     define :ALABAMA, 1
