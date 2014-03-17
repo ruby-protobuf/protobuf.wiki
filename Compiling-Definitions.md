@@ -7,7 +7,7 @@ Let's say you have a `definitions/foo/user.proto` file that defines a User messa
 ```
 - definitions
   |- foo
-      |- user.pb.rb
+      |- user.proto
 ```
 
 ```protobuf
