@@ -13,7 +13,7 @@ request = Foo::UserRequest.new(:email => 'jeff@gmail.com')
 # while passing the request object.
 # We could also simply pass a hash to find.
 #
-Foo::UserService.client.find(request) do |client|
+Foo::UserService.client.find(request) do |c|
   # This block will be executed (registering the callbacks)
   # before the request actually occurs.
   # the `client` param in this block is the object
