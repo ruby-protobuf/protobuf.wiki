@@ -24,7 +24,7 @@ Foo::User.encode(:first_name => 'Bob')     # The preferred encoding technique wh
 
 ### Hash and JSON
 
-Each message instance can also return a hash or JSON representation of it's key/value pairs.
+Each message instance can also return a hash or JSON representation of its key/value pairs.
 
 ```ruby
 Foo::User.new(:first_name => 'Bob').to_hash     # => { :first_name => 'Bob' }
