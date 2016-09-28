@@ -153,4 +153,4 @@ StateMachine.all_tags # => [ 1, 2 ]
 * * *
 
 Next: [Serialization](https://github.com/localshred/protobuf/wiki/Serialization)  
-Back: [Compiling Defintions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions)
+Back: [Compiling Definitions](https://github.com/localshred/protobuf/wiki/Compiling-Definitions)
