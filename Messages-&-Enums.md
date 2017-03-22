@@ -78,7 +78,7 @@ With a message instance you can check for the presence of certain values.
 user = Foo::User.new(:first_name => 'Bob', :last_name => nil)
 user.field?(:first_name)                   # => true
 user.field?(:address)                      # => false
-user.field?(:last_name)                    # => true (because we set the field, even if it was nil)
+user.field?(:last_name)                    # => false (because we set the field to nil)
 user.respond_to_has_and_present?(:last_name)  # => false (check if the field has been set and the value is "present?")
 ```
 
