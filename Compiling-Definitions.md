@@ -88,8 +88,8 @@ The __compile task__ takes one to five arguments. The first argument, the packag
 base package defined in your protos. The other 4 arguments, with their defaults, are as follows (in this order):
 
 ```ruby
-args.with_defaults(:destination => 'lib')
 args.with_defaults(:source => 'definitions')
+args.with_defaults(:destination => 'lib')
 args.with_defaults(:plugin => 'ruby')
 args.with_defaults(:file_extension => '.pb.rb')
 ```
